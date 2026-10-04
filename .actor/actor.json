@@ -1,0 +1,22 @@
+{
+    "$schema": "https://apify.com/schemas/v1/actor.ide.json",
+    "actorSpecification": 1,
+    "name": "searlo-search",
+    "title": "Searlo Search Results",
+    "description": "Live search results as clean JSON for a list of queries: web, news, image or shopping results, or the full results page with AI overview, ads and related questions. Uses your own Searlo API key.",
+    "version": "0.1",
+    "buildTag": "latest",
+    "meta": {
+        "templateId": "js-empty"
+    },
+    "inputSchema": "./input_schema.json",
+    "outputSchema": "./output_schema.json",
+    "storages": {
+        "dataset": "./dataset_schema.json"
+    },
+    "minMemoryMbytes": 128,
+    "maxMemoryMbytes": 1024,
+    "defaultMemoryMbytes": 256,
+    "dockerfile": "../Dockerfile",
+    "readme": "../README.md"
+}

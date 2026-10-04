@@ -1,0 +1,81 @@
+{
+    "$schema": "https://apify.com/schemas/v1/dataset.ide.json",
+    "actorSpecification": 1,
+    "fields": {
+        "type": "object",
+        "properties": {
+            "query": { "type": "string" },
+            "searchType": { "type": "string" },
+            "page": { "type": "integer" },
+            "position": { "type": "integer" },
+            "title": { "type": "string" },
+            "link": { "type": "string" },
+            "snippet": { "type": "string" },
+            "error": { "type": "string" }
+        }
+    },
+    "views": {
+        "results": {
+            "title": "Results",
+            "transformation": {
+                "fields": [
+                    "query",
+                    "position",
+                    "title",
+                    "link",
+                    "snippet",
+                    "date",
+                    "source",
+                    "imageUrl",
+                    "price",
+                    "merchant",
+                    "rating",
+                    "error"
+                ]
+            },
+            "display": {
+                "component": "table",
+                "properties": {
+                    "query": { "label": "Query", "format": "text" },
+                    "position": { "label": "Position", "format": "number" },
+                    "title": { "label": "Title", "format": "text" },
+                    "link": { "label": "Link", "format": "link" },
+                    "snippet": { "label": "Snippet", "format": "text" },
+                    "date": { "label": "Date", "format": "text" },
+                    "source": { "label": "Source", "format": "text" },
+                    "imageUrl": { "label": "Image", "format": "image" },
+                    "price": { "label": "Price", "format": "text" },
+                    "merchant": { "label": "Merchant", "format": "text" },
+                    "rating": { "label": "Rating", "format": "number" },
+                    "error": { "label": "Error", "format": "text" }
+                }
+            }
+        },
+        "resultsPages": {
+            "title": "Full results pages",
+            "transformation": {
+                "fields": [
+                    "query",
+                    "organic",
+                    "aiOverview",
+                    "peopleAlsoAsk",
+                    "relatedSearches",
+                    "ads",
+                    "knowledgeGraph"
+                ]
+            },
+            "display": {
+                "component": "table",
+                "properties": {
+                    "query": { "label": "Query", "format": "text" },
+                    "organic": { "label": "Organic results", "format": "array" },
+                    "aiOverview": { "label": "AI overview", "format": "object" },
+                    "peopleAlsoAsk": { "label": "Related questions", "format": "array" },
+                    "relatedSearches": { "label": "Related searches", "format": "array" },
+                    "ads": { "label": "Ads", "format": "array" },
+                    "knowledgeGraph": { "label": "Knowledge panel", "format": "object" }
+                }
+            }
+        }
+    }
+}

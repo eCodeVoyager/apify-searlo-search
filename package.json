@@ -1,0 +1,30 @@
+{
+    "name": "searlo-search",
+    "version": "0.1.0",
+    "private": true,
+    "type": "module",
+    "description": "Apify Actor: web, news, image and shopping results or full results pages from the Searlo API, using your own Searlo API key.",
+    "engines": {
+        "node": ">=22"
+    },
+    "dependencies": {
+        "apify": "^3.7.2"
+    },
+    "scripts": {
+        "start": "node ./src/main.js",
+        "format": "prettier --write .",
+        "format:check": "prettier --check .",
+        "lint": "eslint",
+        "lint:fix": "eslint --fix",
+        "test": "vitest run"
+    },
+    "author": "Searlo <hello@searlo.tech>",
+    "license": "MIT",
+    "devDependencies": {
+        "@apify/eslint-config": "^2.0.6",
+        "eslint": "^9.39.5",
+        "eslint-config-prettier": "^10.1.8",
+        "prettier": "^3.9.9",
+        "vitest": "^5.0.3"
+    }
+}
