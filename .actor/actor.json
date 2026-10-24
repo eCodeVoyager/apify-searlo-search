@@ -4,7 +4,7 @@
     "name": "searlo-search",
     "title": "Searlo Search Results",
     "description": "Live search results as clean JSON for a list of queries: web, news, image or shopping results, or the full results page with AI overview, ads and related questions. Uses your own Searlo API key.",
-    "version": "0.1",
+    "version": "0.2",
     "buildTag": "latest",
     "meta": {
         "templateId": "js-empty"

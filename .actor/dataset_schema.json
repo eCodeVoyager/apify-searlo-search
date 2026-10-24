@@ -4,14 +4,51 @@
     "fields": {
         "type": "object",
         "properties": {
-            "query": { "type": "string" },
-            "searchType": { "type": "string" },
-            "page": { "type": "integer" },
-            "position": { "type": "integer" },
-            "title": { "type": "string" },
-            "link": { "type": "string" },
-            "snippet": { "type": "string" },
-            "error": { "type": "string" }
+            "query": {
+                "type": "string"
+            },
+            "searchType": {
+                "type": "string"
+            },
+            "page": {
+                "type": "integer"
+            },
+            "position": {
+                "type": "integer"
+            },
+            "title": {
+                "type": "string"
+            },
+            "link": {
+                "type": "string"
+            },
+            "snippet": {
+                "type": "string"
+            },
+            "error": {
+                "type": "string"
+            },
+            "domain": {
+                "type": "string"
+            },
+            "date": {
+                "type": ["string", "null"]
+            },
+            "source": {
+                "type": "string"
+            },
+            "imageUrl": {
+                "type": "string"
+            },
+            "price": {
+                "type": ["string", "null"]
+            },
+            "merchant": {
+                "type": ["string", "null"]
+            },
+            "rating": {
+                "type": ["number", "string", "null"]
+            }
         }
     },
     "views": {
@@ -36,18 +73,54 @@
             "display": {
                 "component": "table",
                 "properties": {
-                    "query": { "label": "Query", "format": "text" },
-                    "position": { "label": "Position", "format": "number" },
-                    "title": { "label": "Title", "format": "text" },
-                    "link": { "label": "Link", "format": "link" },
-                    "snippet": { "label": "Snippet", "format": "text" },
-                    "date": { "label": "Date", "format": "text" },
-                    "source": { "label": "Source", "format": "text" },
-                    "imageUrl": { "label": "Image", "format": "image" },
-                    "price": { "label": "Price", "format": "text" },
-                    "merchant": { "label": "Merchant", "format": "text" },
-                    "rating": { "label": "Rating", "format": "number" },
-                    "error": { "label": "Error", "format": "text" }
+                    "query": {
+                        "label": "Query",
+                        "format": "text"
+                    },
+                    "position": {
+                        "label": "Position",
+                        "format": "number"
+                    },
+                    "title": {
+                        "label": "Title",
+                        "format": "text"
+                    },
+                    "link": {
+                        "label": "Link",
+                        "format": "link"
+                    },
+                    "snippet": {
+                        "label": "Snippet",
+                        "format": "text"
+                    },
+                    "date": {
+                        "label": "Date",
+                        "format": "text"
+                    },
+                    "source": {
+                        "label": "Source",
+                        "format": "text"
+                    },
+                    "imageUrl": {
+                        "label": "Image",
+                        "format": "image"
+                    },
+                    "price": {
+                        "label": "Price",
+                        "format": "text"
+                    },
+                    "merchant": {
+                        "label": "Merchant",
+                        "format": "text"
+                    },
+                    "rating": {
+                        "label": "Rating",
+                        "format": "number"
+                    },
+                    "error": {
+                        "label": "Error",
+                        "format": "text"
+                    }
                 }
             }
         },
@@ -60,20 +133,51 @@
                     "aiOverview",
                     "peopleAlsoAsk",
                     "relatedSearches",
+                    "videos",
                     "ads",
-                    "knowledgeGraph"
+                    "knowledgeGraph",
+                    "error"
                 ]
             },
             "display": {
                 "component": "table",
                 "properties": {
-                    "query": { "label": "Query", "format": "text" },
-                    "organic": { "label": "Organic results", "format": "array" },
-                    "aiOverview": { "label": "AI overview", "format": "object" },
-                    "peopleAlsoAsk": { "label": "Related questions", "format": "array" },
-                    "relatedSearches": { "label": "Related searches", "format": "array" },
-                    "ads": { "label": "Ads", "format": "array" },
-                    "knowledgeGraph": { "label": "Knowledge panel", "format": "object" }
+                    "query": {
+                        "label": "Query",
+                        "format": "text"
+                    },
+                    "organic": {
+                        "label": "Organic results",
+                        "format": "array"
+                    },
+                    "aiOverview": {
+                        "label": "AI overview",
+                        "format": "object"
+                    },
+                    "peopleAlsoAsk": {
+                        "label": "Related questions",
+                        "format": "array"
+                    },
+                    "relatedSearches": {
+                        "label": "Related searches",
+                        "format": "array"
+                    },
+                    "videos": {
+                        "label": "Videos",
+                        "format": "array"
+                    },
+                    "ads": {
+                        "label": "Ads",
+                        "format": "array"
+                    },
+                    "knowledgeGraph": {
+                        "label": "Knowledge panel",
+                        "format": "object"
+                    },
+                    "error": {
+                        "label": "Error",
+                        "format": "text"
+                    }
                 }
             }
         }

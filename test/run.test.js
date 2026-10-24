@@ -89,7 +89,7 @@ describe('search results', () => {
 
     it('the full results page is one item per query', async () => {
         const { calls, pushed } = await execute(
-            { queries: ['best crm'], searchType: 'resultsPage', device: 'mobile', country: 'us' },
+            { queries: ['best crm'], searchType: 'resultsPage', country: 'us' },
             {
                 '/search/serp': () => [
                     200,
@@ -106,7 +106,7 @@ describe('search results', () => {
                 ],
             },
         );
-        expect(calls[0].params).toEqual({ q: 'best crm', gl: 'us', device: 'mobile' });
+        expect(calls[0].params).toEqual({ q: 'best crm', gl: 'us' });
         expect(pushed).toEqual([
             {
                 query: 'best crm',
@@ -120,6 +120,18 @@ describe('search results', () => {
                 knowledgeGraph: null,
             },
         ]);
+    });
+
+    it('the AI overview can be switched off on the results page', async () => {
+        const { calls } = await execute(
+            { queries: ['best crm'], searchType: 'resultsPage', includeAiOverview: false },
+            { '/search/serp': () => [200, { success: true, organic: [] }] },
+        );
+        expect(calls[0].params).toEqual({ q: 'best crm', aioverview: 'false' });
+    });
+
+    it('refuses a country that is not a two-letter code', async () => {
+        await expect(execute({ queries: ['q'], country: 'New York' }, {})).rejects.toThrow(/two-letter code/);
     });
 
     it('records a failed query and carries on', async () => {

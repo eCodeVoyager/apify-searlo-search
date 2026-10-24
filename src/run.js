@@ -11,7 +11,6 @@ const TYPES = {
     resultsPage: { path: '/search/serp' },
 };
 const MAX_PAGES = 10;
-const DEVICES = new Set(['desktop', 'mobile', 'tablet']);
 
 async function listResults(client, cfg, { query, searchType, maxResults, gl, hl }) {
     const results = [];
@@ -38,8 +37,10 @@ async function listResults(client, cfg, { query, searchType, maxResults, gl, hl 
     return results;
 }
 
-async function resultsPage(client, { query, gl, hl, device }) {
-    const body = await client.get('/search/serp', { q: query, gl, hl, device }, { timeoutMs: 120_000 });
+async function resultsPage(client, { query, gl, hl, aiOverview }) {
+    // aioverview defaults to true on the API; send it only to switch it off.
+    const params = { q: query, gl, hl, aioverview: aiOverview ? undefined : false };
+    const body = await client.get('/search/serp', params, { timeoutMs: 120_000 });
     return [
         {
             query,
@@ -58,8 +59,9 @@ async function resultsPage(client, { query, gl, hl, device }) {
 /**
  * Search results for each query. Web, news, image and shopping results give
  * one dataset item per result; the full results page gives one item per query.
- * Credits: 1 per page of 10 (web, news, images), 1 per query (shopping),
- * 3 per query (results page).
+ * Each API call is billed in Searlo credits to the user's key; the price per
+ * call is on https://searlo.tech/pricing (web, news and images are billed per
+ * page of up to 10, shopping and the results page per query).
  */
 export async function run({ input, client, pushData, log }) {
     const queries = cleanList(input.queries);
@@ -69,7 +71,11 @@ export async function run({ input, client, pushData, log }) {
     const maxResults = clampInt(input.maxResultsPerQuery, 10, 1, 100);
     const gl = text(input.country)?.toLowerCase();
     const hl = text(input.language)?.toLowerCase();
-    const device = DEVICES.has(input.device) ? input.device : undefined;
+    // The API takes a country code only: a city or state is not available.
+    if (gl && !/^[a-z]{2}$/.test(gl)) {
+        throw new Error(`Country must be a two-letter code such as us or de, not "${input.country}".`);
+    }
+    const aiOverview = input.includeAiOverview !== false;
 
     let items = 0;
     let failed = 0;
@@ -78,7 +84,7 @@ export async function run({ input, client, pushData, log }) {
         try {
             results =
                 searchType === 'resultsPage'
-                    ? await resultsPage(client, { query, gl, hl, device })
+                    ? await resultsPage(client, { query, gl, hl, aiOverview })
                     : await listResults(client, TYPES[searchType], { query, searchType, maxResults, gl, hl });
         } catch (error) {
             if (isFatal(error)) throw error;

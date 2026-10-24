@@ -7,7 +7,7 @@
         "apiKey": {
             "title": "Searlo API key",
             "type": "string",
-            "description": "Your Searlo API key. It starts with sk_. Get one with 3,000 free credits at <a href=\"https://searlo.tech\" target=\"_blank\">searlo.tech</a>. Searlo credits are billed to this key.",
+            "description": "Your Searlo API key (it starts with sk_). Sign up at <a href=\"https://dashboard.searlo.tech/auth\" target=\"_blank\">dashboard.searlo.tech</a>: new accounts get free credits and no card is needed. Each search is billed in Searlo credits to this key; see <a href=\"https://searlo.tech/pricing\" target=\"_blank\">searlo.tech/pricing</a>.",
             "editor": "textfield",
             "isSecret": true
         },
@@ -21,47 +21,45 @@
         "searchType": {
             "title": "Search type",
             "type": "string",
-            "description": "Web, news, image and shopping results give one dataset item per result. The full results page gives one item per query with organic results, AI overview, ads, related questions, related searches, videos and knowledge panel.",
+            "description": "Web, news, image and shopping results give one dataset item per result. The full results page gives one item per query with organic results, AI overview, ads, related questions, related searches, videos and knowledge panel. Credits per call for each type: <a href=\"https://searlo.tech/pricing\" target=\"_blank\">searlo.tech/pricing</a>.",
             "editor": "select",
             "enum": ["web", "news", "images", "shopping", "resultsPage"],
             "enumTitles": [
-                "Web results (1 credit per 10)",
-                "News (1 credit per 10)",
-                "Images (1 credit per 10)",
-                "Shopping (1 credit per query, up to 55 products)",
-                "Full results page (3 credits per query)"
+                "Web results",
+                "News",
+                "Images",
+                "Shopping (up to 55 products per query)",
+                "Full results page (one item per query)"
             ],
             "default": "web"
         },
         "maxResultsPerQuery": {
             "title": "Results per query",
             "type": "integer",
-            "description": "The most results to return for each query, from 1 to 100. Web, news and images are fetched 10 at a time; shopping returns up to 55. Not used for the full results page.",
+            "description": "The most results to return for each query, from 1 to 100. Web, news and images are fetched (and billed) 10 at a time; shopping returns up to 55 in one call. Not used for the full results page.",
             "minimum": 1,
             "maximum": 100,
             "default": 10
         },
+        "includeAiOverview": {
+            "title": "Include the AI overview",
+            "type": "boolean",
+            "description": "Full results page only. On by default. When Google shows an AI overview that has to be rendered to be read in full, the call costs more credits (see searlo.tech/pricing). Turn this off to get the rest of the page at the base price.",
+            "default": true
+        },
         "country": {
             "title": "Country",
             "type": "string",
-            "description": "Two-letter country code for the results, for example us or de.",
+            "description": "Two-letter country code for the results, for example us or de. Country only: city- and state-level locations are not available.",
             "editor": "textfield",
-            "sectionCaption": "Localization"
+            "sectionCaption": "Localization",
+            "pattern": "^[A-Za-z]{2}$"
         },
         "language": {
             "title": "Language",
             "type": "string",
             "description": "Language code for the results, for example en or de.",
             "editor": "textfield"
-        },
-        "device": {
-            "title": "Device",
-            "type": "string",
-            "description": "Device the full results page is fetched for. Only used for the full results page.",
-            "editor": "select",
-            "enum": ["desktop", "mobile", "tablet"],
-            "enumTitles": ["Desktop", "Mobile", "Tablet"],
-            "default": "desktop"
         }
     },
     "required": ["apiKey", "queries"]

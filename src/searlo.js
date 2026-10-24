@@ -31,7 +31,9 @@ const parse = (text) => {
 const toError = (status, body) => {
     let message = String(body.message ?? body.error ?? `HTTP ${status}`);
     if (status === 401) message = 'Invalid or missing Searlo API key. Check the "Searlo API key" input.';
-    else if (status === 402) message = `Not enough Searlo credits: ${message} Top up at https://searlo.tech.`;
+    else if (status === 402) {
+        message = `Not enough Searlo credits: ${message} Top up at https://dashboard.searlo.tech/credits.`;
+    }
     return new SearloError(`Searlo API error ${status}: ${message}`, {
         status,
         code: body.code ?? body.errorCode,
@@ -71,7 +73,7 @@ export function createClient({
 } = {}) {
     if (!apiKey || !String(apiKey).trim()) {
         throw new SearloError(
-            'No Searlo API key. Add yours in the "Searlo API key" input. Get one with 3,000 free credits at https://searlo.tech.',
+            'No Searlo API key. Add yours in the "Searlo API key" input. Sign up at https://dashboard.searlo.tech/auth (new accounts get free credits, no card needed).',
         );
     }
     const root = baseUrl.replace(/\/+$/, '');

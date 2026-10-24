@@ -1,6 +1,6 @@
 {
     "name": "searlo-search",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "private": true,
     "type": "module",
     "description": "Apify Actor: web, news, image and shopping results or full results pages from the Searlo API, using your own Searlo API key.",
@@ -26,5 +26,20 @@
         "eslint-config-prettier": "^10.1.8",
         "prettier": "^3.9.9",
         "vitest": "^5.0.3"
-    }
+    },
+    "homepage": "https://searlo.tech",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/searlo/apify-searlo-search.git"
+    },
+    "keywords": [
+        "apify",
+        "actor",
+        "searlo",
+        "serp",
+        "google search",
+        "search api",
+        "ai overview",
+        "web scraping"
+    ]
 }
