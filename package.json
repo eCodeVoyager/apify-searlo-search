@@ -30,7 +30,7 @@
     "homepage": "https://searlo.tech",
     "repository": {
         "type": "git",
-        "url": "git+https://github.com/searlo/apify-searlo-search.git"
+        "url": "git+https://github.com/eCodeVoyager/apify-searlo-search.git"
     },
     "keywords": [
         "apify",
