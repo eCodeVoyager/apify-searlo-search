@@ -44,7 +44,7 @@
         "includeAiOverview": {
             "title": "Include the AI overview",
             "type": "boolean",
-            "description": "Full results page only. On by default. When Google shows an AI overview that has to be rendered to be read in full, the call costs more credits (see searlo.tech/pricing). Turn this off to get the rest of the page at the base price.",
+            "description": "Full results page only. On by default. When the page has an AI overview that has to be rendered to be read in full, the call costs more credits (see searlo.tech/pricing). Turn this off to get the rest of the page at the base price.",
             "default": true
         },
         "country": {

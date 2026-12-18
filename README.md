@@ -98,9 +98,9 @@ Web search answers in about 1 second at the median (p90 about 2.5 seconds, measu
 
 **What happens when my credits run out?** The run stops with the message "Not enough Searlo credits" and keeps everything it saved so far. An invalid key stops the run the same way.
 
-**How deep can I go?** Up to 100 web, news or image results per query (Google serves about 200 images per query), and up to 55 shopping products.
+**How deep can I go?** Up to 100 web, news or image results per query (about 200 images exist per query), and up to 55 shopping products.
 
-**Can I get results for a city?** No. Google no longer localizes results by city parameter, so the API takes a country code and refuses city or state locations rather than return results from somewhere else.
+**Can I get results for a city?** No. Results are localized by country, not by city, so the API takes a country code and refuses city or state locations rather than return results from somewhere else.
 
 **Can I call it from my own code or another tool?** Yes, through the Apify API, or skip Apify and call the [Searlo API](https://searlo.tech/docs) directly. Searlo also has an n8n node, a LangChain package, Vercel AI SDK tools and a Dify plugin.
 
